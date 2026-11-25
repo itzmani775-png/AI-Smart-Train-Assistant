@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | AI Smart Train Assistant</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #1e293b;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px 5%;
+            background: #0756a8;
+            color: white;
+        }
+
+        .admin-header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .admin-header p {
+            margin: 7px 0 0;
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            border-radius: 7px;
+            padding: 11px 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .refresh-button {
+            background: white;
+            color: #0756a8;
+        }
+
+        .logout-button {
+            background: #dc2626;
+            color: white;
+        }
+
+        main {
+            width: 92%;
+            max-width: 1400px;
+            margin: 30px auto;
+        }
+
+        .welcome-heading {
+            margin-bottom: 22px;
+        }
+
+        .welcome-heading h2 {
+            margin-bottom: 7px;
+            color: #123b68;
+        }
+
+        .welcome-heading p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        .summary-card {
+            padding: 22px;
+            background: white;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px rgba(15, 45, 80, 0.06);
+            border-left: 4px solid #0756a8;
+        }
+
+        .summary-card p {
+            margin: 0 0 12px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .summary-card h3 {
+            margin: 0;
+            font-size: 30px;
+            color: #0756a8;
+        }
+
+        .dashboard-section {
+            background: white;
+            padding: 24px;
+            margin-bottom: 28px;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px rgba(15, 45, 80, 0.06);
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font-size: 21px;
+            color: #123b68;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 350px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e8edf4;
+            text-align: left;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        th {
+            background: #edf4fc;
+            color: #16456f;
+            font-weight: 700;
+        }
+
+        tbody tr:hover {
+            background: #f8fbff;
+        }
+
+        .status-message {
+            margin: 15px 0;
+            color: #526477;
+            font-size: 14px;
+        }
+
+        .error-message {
+            color: #dc2626;
+        }
+
+        .empty-message {
+            padding: 22px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .admin-footer {
+            padding: 20px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .admin-header h1 {
+                font-size: 20px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-section {
+                padding: 16px;
+            }
+
+            .section-heading {
+                align-items: stretch;
+            }
+
+            .search-input {
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="admin-header">
+
+    <div>
+        <h1>AI Smart Train Assistant</h1>
+        <p>Administrator Control Panel</p>
+    </div>
+
+    <div class="header-actions">
+
+        <button
+            type="button"
+            class="refresh-button"
+            id="refreshDashboard"
+        >
+            Refresh Data
+        </button>
+
+        <button
+            type="button"
+            class="logout-button"
+            id="adminLogout"
+        >
+            Logout
+        </button>
+
+    </div>
+
+</header>
+
+
+<main>
+
+    <div class="welcome-heading">
+        <h2>Admin Dashboard</h2>
+
+        <p>
+            Manage registered users and review demo train bookings.
+        </p>
+    </div>
+
+
+    <p
+        id="dashboardMessage"
+        class="status-message"
+        role="status"
+        aria-live="polite"
+    >
+        Checking administrator session...
+    </p>
+
+
+    <!-- Dashboard Summary -->
+
+    <section class="summary-grid">
+
+        <article class="summary-card">
+            <p>Total Registered Users</p>
+            <h3 id="totalUsers">0</h3>
+        </article>
+
+        <article class="summary-card">
+            <p>Total Demo Bookings</p>
+            <h3 id="totalBookings">0</h3>
+        </article>
+
+        <article class="summary-card">
+            <p>Confirmed Demo Tickets</p>
+            <h3 id="confirmedBookings">0</h3>
+        </article>
+
+        <article class="summary-card">
+            <p>Total Demo Booking Value</p>
+            <h3 id="totalFare">₹0</h3>
+        </article>
+
+    </section>
+
+
+    <!-- Registered Users -->
+
+    <section class="dashboard-section">
+
+        <div class="section-heading">
+
+            <h2>Registered Users</h2>
+
+            <input
+                type="search"
+                id="userSearch"
+                class="search-input"
+                placeholder="Search name, email or phone..."
+                aria-label="Search registered users"
+            >
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Registered On</th>
+                        <th>Last Login</th>
+                    </tr>
+                </thead>
+
+                <tbody id="usersTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+        <p id="usersMessage" class="status-message">
+            Waiting for user data...
+        </p>
+
+    </section>
+
+
+    <!-- All Demo Bookings -->
+
+    <section class="dashboard-section">
+
+        <div class="section-heading">
+
+            <h2>All Demo Bookings</h2>
+
+            <input
+                type="search"
+                id="bookingSearch"
+                class="search-input"
+                placeholder="Search PNR, passenger or train..."
+                aria-label="Search demo bookings"
+            >
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>PNR</th>
+                        <th>Account Name</th>
+                        <th>Account Email</th>
+                        <th>Passenger</th>
+                        <th>Train</th>
+                        <th>Route</th>
+                        <th>Journey Date</th>
+                        <th>Class</th>
+                        <th>Fare</th>
+                        <th>Status</th>
+                        <th>Booked On</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookingsTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+        <p id="bookingsMessage" class="status-message">
+            Waiting for booking data...
+        </p>
+
+    </section>
+
+</main>
+
+
+<footer class="admin-footer">
+    AI Smart Train Booking and Travel Assistant Website · Admin Panel
+</footer>
+
+
+<script>
+    const ADMIN_API_BASE = "http://127.0.0.1:5000";
+
+    const dashboardMessage =
+        document.getElementById("dashboardMessage");
+
+    const usersTableBody =
+        document.getElementById("usersTableBody");
+
+    const bookingsTableBody =
+        document.getElementById("bookingsTableBody");
+
+    const usersMessage =
+        document.getElementById("usersMessage");
+
+    const bookingsMessage =
+        document.getElementById("bookingsMessage");
+
+    let allUsers = [];
+    let allBookings = [];
+
+
+    function addCell(row, value) {
+        const cell = document.createElement("td");
+
+        cell.textContent =
+            value === undefined || value === null || value === ""
+                ? "—"
+                : String(value);
+
+        row.appendChild(cell);
+
+        return cell;
+    }
+
+
+    function formatDate(value) {
+        if (!value) {
+            return "—";
+        }
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return String(value);
+        }
+
+        return date.toLocaleString();
+    }
+
+
+    function displayUsers(users) {
+        usersTableBody.replaceChildren();
+
+        if (users.length === 0) {
+            usersMessage.textContent = "No registered users found.";
+            return;
+        }
+
+        users.forEach(function (user) {
+            const row = document.createElement("tr");
+
+            addCell(row, user.id);
+            addCell(row, user.name);
+            addCell(row, user.email);
+            addCell(row, user.phone);
+            addCell(row, formatDate(user.created_at));
+            addCell(row, formatDate(user.last_login));
+
+            usersTableBody.appendChild(row);
+        });
+
+        usersMessage.textContent =
+            `Showing ${users.length} registered user(s).`;
+    }
+
+
+    function displayBookings(bookings) {
+        bookingsTableBody.replaceChildren();
+
+        if (bookings.length === 0) {
+            bookingsMessage.textContent = "No demo bookings found.";
+            return;
+        }
+
+        bookings.forEach(function (booking) {
+            const row = document.createElement("tr");
+
+            addCell(row, booking.pnr);
+            addCell(row, booking.account_name);
+            addCell(row, booking.account_email);
+            addCell(row, booking.passenger_name);
+
+            addCell(
+                row,
+                `${booking.train_number || ""} ${booking.train_name || ""}`.trim()
+            );
+
+            addCell(
+                row,
+                `${booking.source || "—"} → ${booking.destination || "—"}`
+            );
+
+            addCell(row, booking.journey_date);
+            addCell(row, booking.travel_class);
+
+            addCell(
+                row,
+                booking.fare !== undefined && booking.fare !== null
+                    ? `₹${booking.fare}`
+                    : "—"
+            );
+
+            addCell(row, booking.status);
+            addCell(row, formatDate(booking.booked_at));
+
+            bookingsTableBody.appendChild(row);
+        });
+
+        bookingsMessage.textContent =
+            `Showing ${bookings.length} demo booking(s).`;
+    }
+
+
+    function filterUsers() {
+        const query =
+            document.getElementById("userSearch").value
+                .trim()
+                .toLowerCase();
+
+        const filtered = allUsers.filter(function (user) {
+            return [
+                user.name,
+                user.email,
+                user.phone,
+                user.id
+            ].some(function (value) {
+                return String(value ?? "")
+                    .toLowerCase()
+                    .includes(query);
+            });
+        });
+
+        displayUsers(filtered);
+    }
+
+
+    function filterBookings() {
+        const query =
+            document.getElementById("bookingSearch").value
+                .trim()
+                .toLowerCase();
+
+        const filtered = allBookings.filter(function (booking) {
+            return [
+                booking.pnr,
+                booking.account_name,
+                booking.account_email,
+                booking.passenger_name,
+                booking.train_name,
+                booking.train_number,
+                booking.source,
+                booking.destination,
+                booking.status
+            ].some(function (value) {
+                return String(value ?? "")
+                    .toLowerCase()
+                    .includes(query);
+            });
+        });
+
+        displayBookings(filtered);
+    }
+
+
+    async function loadDashboard() {
+        dashboardMessage.textContent = "Loading dashboard data...";
+        dashboardMessage.classList.remove("error-message");
+
+        document.getElementById("refreshDashboard").disabled = true;
+
+        try {
+            const [usersResponse, bookingsResponse] = await Promise.all([
+                fetch(`${ADMIN_API_BASE}/api/admin/users`, {
+                    credentials: "include"
+                }),
+
+                fetch(`${ADMIN_API_BASE}/api/admin/bookings`, {
+                    credentials: "include"
+                })
+            ]);
+
+            if (
+                usersResponse.status === 401 ||
+                bookingsResponse.status === 401
+            ) {
+                window.location.replace("admin-login.html");
+                return;
+            }
+
+            const usersData = await usersResponse.json();
+            const bookingsData = await bookingsResponse.json();
+
+            if (!usersResponse.ok || !usersData.success) {
+                throw new Error(
+                    usersData.error || "Unable to load registered users."
+                );
+            }
+
+            if (!bookingsResponse.ok || !bookingsData.success) {
+                throw new Error(
+                    bookingsData.error || "Unable to load demo bookings."
+                );
+            }
+
+            allUsers = Array.isArray(usersData.users)
+                ? usersData.users
+                : [];
+
+            allBookings = Array.isArray(bookingsData.bookings)
+                ? bookingsData.bookings
+                : [];
+
+            document.getElementById("totalUsers").textContent =
+                allUsers.length;
+
+            document.getElementById("totalBookings").textContent =
+                allBookings.length;
+
+            const confirmedCount = allBookings.filter(function (booking) {
+                return String(booking.status || "")
+                    .toUpperCase()
+                    .includes("CONFIRMED");
+            }).length;
+
+            document.getElementById("confirmedBookings").textContent =
+                confirmedCount;
+
+            const totalFare = allBookings.reduce(function (total, booking) {
+                const fare = Number(booking.fare);
+
+                return total + (
+                    Number.isFinite(fare) && fare > 0 ? fare : 0
+                );
+            }, 0);
+
+            document.getElementById("totalFare").textContent =
+                `₹${totalFare.toLocaleString("en-IN")}`;
+
+            filterUsers();
+            filterBookings();
+
+            dashboardMessage.textContent =
+                `Dashboard updated successfully. Logged in as administrator.`;
+
+        } catch (error) {
+            console.error("Dashboard Error:", error);
+
+            dashboardMessage.textContent =
+                error.message || "Unable to load dashboard.";
+
+            dashboardMessage.classList.add("error-message");
+
+        } finally {
+            document.getElementById("refreshDashboard").disabled = false;
+        }
+    }
+
+async function logoutAdmin() {
+        /*
+         * The logout button will be connected to the backend
+         * after we verify whether an admin logout route exists.
+         */
+        window.location.href = "admin-login.html";
+    }
+
+
+    document.getElementById("refreshDashboard")
+        .addEventListener("click", loadDashboard);
+
+    document.getElementById("adminLogout")
+        .addEventListener("click", logoutAdmin);
+
+    document.getElementById("userSearch")
+        .addEventListener("input", filterUsers);
+
+    document.getElementById("bookingSearch")
+        .addEventListener("input", filterBookings);
+
+
+    loadDashboard();
+</script>
+
+</body>
+</html>

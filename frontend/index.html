@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Smart Train Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                🚆 AI Smart Train Assistant
+            </div>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="#home">Home</a>
+                </li>
+
+                <li>
+                    <a href="#search">Train Search</a>
+                </li>
+
+                <li>
+                    <a href="#booking">Booking</a>
+                </li>
+                <li>
+                    <a href="#myBookings">My Bookings</a>
+                </li>
+
+                <li>
+                    <a href="#pnr">PNR Status</a>
+                </li>
+                <li>
+    <a href="#tracking">Where Is My Train</a>
+</li>
+
+                <li>
+                    <a href="#chatbot">AI Chatbot</a>
+                </li>
+
+                <li>
+                    <a href="#planner">Travel Planner</a>
+                </li>
+
+                <li>
+                    <a href="#tourism">Tourism</a>
+                
+            <li>
+                <a href="admin-login.html" class="nav-admin">
+    Admin Login
+</a> </li>
+
+                <li>
+                    <button
+                        id="logoutButton"
+                        class="nav-logout"
+                        type="button">
+                        Logout
+                    </button>
+                </li>
+
+            </ul>
+
+        </nav>
+    </header>
+
+
+
+<section id="home" class="hero">
+
+    
+    <span
+        id="loggedInUser"
+        class="hero-user-welcome">
+    </span>
+
+    <div class="hero-content">
+
+        <h1>
+            AI Smart Train Booking
+            and Travel Assistant
+        </h1>
+
+        <p>
+            Search trains, plan your journey, generate demo tickets
+            and get AI-powered travel assistance in one website.
+        </p>
+
+        <a
+            href="#search"
+            class="button">
+            Search Trains
+        </a>
+
+    </div>
+
+</section>
+
+    <section id="search" class="section">
+
+        <h2>
+            Search Trains
+        </h2>
+
+        <div class="search-box">
+
+           
+
+            <label for="source">
+                From Station
+            </label>
+
+            <input
+                type="text"
+                id="source"
+                placeholder="Enter source station"
+                autocomplete="off"
+            >
+
+
+
+            <label for="destination">
+                To Station
+            </label>
+
+            <input
+                type="text"
+                id="destination"
+                placeholder="Enter destination station"
+                autocomplete="off"
+            >
+
+
+           
+
+            <label for="journeyDate">
+                Journey Date
+            </label>
+
+            <input
+                type="date"
+                id="journeyDate"
+            >
+
+
+
+            <label for="travelClass">
+                Class
+            </label>
+
+            <select id="travelClass">
+
+                
+
+                <option value="GEN">
+                    General
+                </option>
+
+               
+
+                <option value="SL">
+                    Sleeper
+                </option>
+
+                
+
+                <option value="3A">
+                    AC 3 Tier
+                </option>
+
+                
+
+                <option value="2A">
+                    AC 2 Tier
+                </option>
+
+              
+
+                <option value="1A">
+                    AC First Class
+                </option>
+
+            </select>
+
+
+
+            <button
+                id="searchButton"
+                class="button"
+                type="button">
+                Search Trains
+            </button>
+
+        </div>
+
+
+        
+
+        <div id="trainResults">
+            <!-- Search results will appear here -->
+        </div>
+
+    </section>
+
+
+
+<section id="booking" class="section">
+
+    <div class="section-header">
+
+        <h2>
+            Demo Train Booking
+        </h2>
+
+        <p>
+            Select a train, enter passenger details,
+            and generate a demo railway ticket.
+        </p>
+
+    </div>
+
+
+   
+
+    <div
+        id="selectedTrainDetails"
+        class="selected-train-details"
+    >
+
+        <div class="booking-empty">
+
+            <h3>
+                No Train Selected
+            </h3>
+
+            <p>
+                Please search for a train and select
+                "Book Now" before entering passenger details.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="booking-form-container">
+
+        <h3>
+            Passenger Details
+        </h3>
+
+
+        <div class="form-grid">
+
+
+            
+
+            <div class="form-group">
+
+                <label for="passengerName">
+                    Passenger Name
+                </label>
+
+                <input
+                    type="text"
+                    id="passengerName"
+                    placeholder="Enter passenger name"
+                    autocomplete="name"
+                >
+
+            </div>
+
+
+          
+
+            <div class="form-group">
+
+                <label for="passengerAge">
+                    Age
+                </label>
+
+                <input
+                    type="number"
+                    id="passengerAge"
+                    placeholder="Enter age"
+                    min="1"
+                    max="120"
+                >
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="passengerGender">
+                    Gender
+                </label>
+
+                <select
+                    id="passengerGender"
+                >
+
+                    <option value="">
+                        Select Gender
+                    </option>
+
+                    <option value="Male">
+                        Male
+                    </option>
+
+                    <option value="Female">
+                        Female
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            
+
+            <div class="form-group">
+
+                <label for="passengerMobile">
+                    Mobile Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="passengerMobile"
+                    placeholder="10-digit mobile number"
+                    maxlength="10"
+                    inputmode="numeric"
+                >
+
+            </div>
+
+
+            
+
+            <div class="form-group">
+
+                <label for="bookingJourneyDate">
+                    Journey Date
+                </label>
+
+                <input
+                    type="date"
+                    id="bookingJourneyDate"
+                >
+
+            </div>
+
+
+            
+
+            <div class="form-group">
+
+                <label for="bookingTravelClass">
+                    Travel Class
+                </label>
+
+                <select
+                    id="bookingTravelClass"
+                >
+
+                    <option value="">
+                        Select Class
+                    </option>
+
+                    <option value="General">
+                        General
+                    </option>
+
+                    <option value="Sleeper">
+                        Sleeper
+                    </option>
+
+                    <option value="3A">
+                        AC 3 Tier (3A)
+                    </option>
+
+                    <option value="2A">
+                        AC 2 Tier (2A)
+                    </option>
+
+                    <option value="1A">
+                        AC First Class (1A)
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+       
+
+        <div class="booking-action">
+
+            <button
+                type="button"
+                id="confirmBookingButton"
+                class="primary-btn"
+            >
+                Proceed to Payment
+            </button>
+
+        </div>
+
+
+
+        <div
+            id="bookingResult"
+            class="demo-ticket"
+        >
+
+        </div>
+
+<div id="paymentSection" class="payment-section" style="display: none;">
+
+    <div class="section-header">
+        <h3>Complete Your Demo Payment</h3>
+        <p>Select a payment method to complete your demo train booking.</p>
+    </div>
+
+    <div class="payment-summary">
+
+        <h4>Booking Payment Summary</h4>
+
+        <p>
+            Train:
+            <span id="paymentTrainName">Not selected</span>
+        </p>
+
+        <p>
+            Passenger:
+            <span id="paymentPassengerName">Not entered</span>
+        </p>
+
+        <p>
+            Travel Class:
+            <span id="paymentTravelClass">Not selected</span>
+        </p>
+
+        <p class="payment-total">
+            Ticket Fare:
+            <strong id="paymentFare">₹0.00</strong>
+        </p>
+
+    </div>
+
+    <div class="payment-methods">
+
+        <h4>Select Payment Method</h4>
+
+        <label class="payment-option">
+            <input
+                type="radio"
+                name="paymentMethod"
+                value="wallet"
+                checked
+            >
+            <span>💰 Demo Wallet</span>
+        </label>
+
+        <label class="payment-option">
+            <input
+                type="radio"
+                name="paymentMethod"
+                value="upi"
+            >
+            <span>📱 UPI / QR Payment (Demo)</span>
+        </label>
+
+        <label class="payment-option">
+            <input
+                type="radio"
+                name="paymentMethod"
+                value="card"
+            >
+            <span>💳 Demo Card Payment</span>
+        </label>
+
+        <label class="payment-option">
+            <input
+                type="radio"
+                name="paymentMethod"
+                value="netbanking"
+            >
+            <span>🏦 Demo Net Banking</span>
+        </label>
+
+    </div>
+
+    <div id="paymentMethodDetails" class="payment-method-details">
+
+        <p>
+            Your current demo wallet balance:
+            <strong id="paymentWalletBalance">₹0.00</strong>
+        </p>
+
+        <p>
+            The ticket fare will be deducted from your demo wallet
+            after successful payment.
+        </p>
+
+    </div>
+
+    <p id="paymentMessage" role="status"></p>
+
+    <div class="payment-actions">
+
+        <button
+            type="button"
+            id="payNowButton"
+            class="primary-btn"
+        >
+            Pay Now — Demo
+        </button>
+
+        <button
+            type="button"
+            id="cancelPaymentButton"
+            class="secondary-btn"
+        >
+            Cancel Payment
+        </button>
+
+    </div>
+
+    <p class="demo-payment-notice">
+        DEMO PAYMENT ONLY — No real money is transferred.
+        Do not enter real banking or card credentials.
+    </p>
+
+</div>
+
+
+<div class="demo-wallet-container" id="demoWallet">
+
+    <div class="wallet-header">
+        <h3>My Demo Wallet</h3>
+        <p>Manage your virtual money and ticket payments.</p>
+    </div>
+
+    <div class="wallet-balance-card">
+
+        <p>Available Demo Balance</p>
+
+        <h2 id="walletBalance">₹5,000.00</h2>
+
+        <span>DEMO WALLET — NO REAL MONEY</span>
+
+    </div>
+
+    <div class="wallet-add-money">
+
+        <h4>Add Demo Money</h4>
+
+        <p>Select an amount to add to your virtual wallet.</p>
+
+        <div class="wallet-amount-options">
+
+            <button type="button" class="wallet-amount-btn" data-amount="500">
+                + ₹500
+            </button>
+
+            <button type="button" class="wallet-amount-btn" data-amount="1000">
+                + ₹1,000
+            </button>
+
+            <button type="button" class="wallet-amount-btn" data-amount="2000">
+                + ₹2,000
+            </button>
+
+            <button type="button" class="wallet-amount-btn" data-amount="5000">
+                + ₹5,000
+            </button>
+
+        </div>
+
+        <button
+            type="button"
+            id="addWalletMoneyButton"
+            class="primary-btn"
+        >
+            Add Selected Amount
+        </button>
+
+        <p id="walletMessage" role="status"></p>
+
+    </div>
+
+    <div class="wallet-transactions">
+
+        <h4>Wallet Transaction History</h4>
+
+        <div id="walletTransactions">
+
+            <p>Log in to view your wallet transactions.</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+    </div>
+
+</section><section id="myBookings" class="section"><div class="section-header">
+
+    <h2>My Bookings</h2>
+
+    <p>
+        View and manage your completed, today's, and upcoming demo train journeys.
+    </p>
+
+    <button
+        type="button"
+        id="refreshMyBookings"
+        class="primary-btn"
+    >
+        Refresh My Bookings
+    </button>
+
+</div>
+
+
+
+<div class="my-bookings-tabs">
+
+    <button
+        type="button"
+        class="my-bookings-tab active"
+        data-booking-category="upcoming"
+    >
+        🚆 Upcoming Tickets
+        <span id="upcomingCount">0</span>
+    </button>
+
+    <button
+        type="button"
+        class="my-bookings-tab"
+        data-booking-category="today"
+    >
+        🟢 Present / Today's Tickets
+        <span id="todayCount">0</span>
+    </button>
+
+    <button
+        type="button"
+        class="my-bookings-tab"
+        data-booking-category="completed"
+    >
+        ✅ Completed Tickets
+        <span id="completedCount">0</span>
+    </button>
+
+</div>
+
+
+
+<p
+    id="myBookingsMessage"
+    role="status"
+>
+    Your bookings will appear here.
+</p>
+
+
+
+<div
+    id="upcomingBookings"
+    class="my-bookings-list"
+></div>
+
+
+<div
+    id="todayBookings"
+    class="my-bookings-list"
+    style="display: none;"
+></div>
+
+
+
+<div
+    id="completedBookings"
+    class="my-bookings-list"
+    style="display: none;"
+></div>
+
+</section>
+
+
+
+    <section id="pnr" class="section">
+
+        <h2>
+            PNR Status
+        </h2>
+
+        <p>
+            Check the status of your demo PNR number.
+        </p>
+
+        <div class="pnr-form">
+
+            <label for="pnrInput">
+                Enter Demo PNR Number
+            </label>
+
+            <input
+                type="text"
+                id="pnrInput"
+                placeholder="Enter Demo PNR number"
+                maxlength="20"
+            >
+
+            <button
+                id="checkPnrButton"
+                class="button"
+                type="button">
+                Check PNR
+            </button>
+
+        </div>
+
+        <div id="pnrResult">
+            <!-- PNR details will appear here -->
+        </div>
+
+    </section>
+
+<section id="tracking" class="section">
+
+    <h2>Where Is My Train</h2>
+
+    <p>
+        Track the demo journey of a selected train and view
+        its current location, progress, delay status and
+        upcoming stations.
+    </p>
+
+    <div class="tracking-container">
+
+        <div class="tracking-search">
+
+            <label for="trackingTrainNumber">
+                Train Number
+            </label>
+
+            <input
+                type="text"
+                id="trackingTrainNumber"
+                placeholder="Enter train number"
+            >
+
+            <button
+                type="button"
+                class="button"
+                id="trackTrainButton"
+            >
+                Track Train
+            </button>
+
+        </div>
+
+        <div
+            id="trackingResult"
+            class="tracking-result"
+        >
+        </div>
+
+    </div>
+
+</section>
+
+
+
+    <section id="chatbot" class="section">
+
+        <h2>
+            AI Railway Chatbot
+        </h2>
+
+        <p>
+            Ask questions about trains, stations, routes
+            and travel preparation.
+        </p>
+
+        <textarea
+            id="chatMessage"
+            placeholder="Type your question here..."
+        ></textarea>
+
+        <button
+            id="chatButton"
+            class="button"
+            type="button">
+            Ask AI
+        </button>
+
+        <div id="chatResponse">
+            <!-- AI response will appear here -->
+        </div>
+
+    </section>
+
+
+
+    <section id="planner" class="section">
+
+        <h2>
+            AI Travel Planner
+        </h2>
+
+        <p>
+            Create a personalized travel plan using Gemini AI.
+        </p>
+
+        <div class="planner-form">
+
+            
+
+            <label for="plannerDestination">
+                Destination
+            </label>
+
+            <input
+                type="text"
+                id="plannerDestination"
+                placeholder="Example: Madurai"
+            >
+
+
+
+            <label for="plannerStart">
+                Starting Station
+            </label>
+
+            <input
+                type="text"
+                id="plannerStart"
+                placeholder="Example: Chennai Egmore"
+            >
+
+
+
+            <label for="plannerDays">
+                Number of Days
+            </label>
+
+            <input
+                type="number"
+                id="plannerDays"
+                min="1"
+                max="30"
+                placeholder="Example: 3"
+            >
+
+
+          
+
+            <label for="plannerBudget">
+                Budget (₹)
+            </label>
+
+            <input
+                type="number"
+                id="plannerBudget"
+                min="500"
+                placeholder="Example: 5000"
+            >
+
+
+
+            <label for="plannerPassengers">
+                Number of Passengers
+            </label>
+
+            <input
+                type="number"
+                id="plannerPassengers"
+                min="1"
+                max="20"
+                placeholder="Example: 2"
+            >
+
+
+            
+
+            <button
+                id="plannerButton"
+                class="button"
+                type="button">
+                Generate Travel Plan
+            </button>
+
+        </div>
+
+
+        
+
+        <div id="plannerResult">
+            <!-- AI travel plan will appear here -->
+        </div>
+
+    </section>
+
+
+
+    <section id="tourism" class="section">
+
+        <h2>
+            Tourism Recommendations
+        </h2>
+
+        <p>
+            Discover tourist attractions, local food,
+            activities and travel tips using Gemini AI.
+        </p>
+
+
+        <div class="tourism-form">
+
+            
+
+            <label for="tourismDestination">
+                Enter Destination
+            </label>
+
+            <input
+                type="text"
+                id="tourismDestination"
+                placeholder="Example: Madurai"
+            >
+
+
+            
+
+            <label for="tourismType">
+                Travel Type
+            </label>
+
+            <select id="tourismType">
+
+                <option value="Family">
+                    Family
+                </option>
+
+                <option value="Friends">
+                    Friends
+                </option>
+
+                <option value="Solo">
+                    Solo
+                </option>
+
+                <option value="Couple">
+                    Couple
+                </option>
+
+            </select>
+
+
+            
+
+            <label for="tourismDays">
+                Number of Days
+            </label>
+
+            <input
+                type="number"
+                id="tourismDays"
+                min="1"
+                max="30"
+                placeholder="Example: 2"
+            >
+
+
+            
+
+            <label for="tourismBudget">
+                Approximate Budget (₹)
+            </label>
+
+            <input
+                type="number"
+                id="tourismBudget"
+                min="500"
+                placeholder="Example: 5000"
+            >
+
+
+    
+
+            <button
+                id="tourismButton"
+                class="button"
+                type="button">
+                Get Tourism Recommendations
+            </button>
+
+        </div>
+
+
+
+        <div id="tourismResult">
+            <!-- AI tourism recommendations will appear here -->
+        </div>
+
+
+
+        <div class="tourism-features">
+
+            <div class="tourism-card">
+
+                <h3>
+                    🏛️ Tourist Places
+                </h3>
+
+                <p>
+                    Discover important attractions and
+                    sightseeing locations.
+                </p>
+
+            </div>
+
+
+            <div class="tourism-card">
+
+                <h3>
+                    🍛 Local Food
+                </h3>
+
+                <p>
+                    Get recommendations for popular
+                    local food and dishes.
+                </p>
+
+            </div>
+
+
+            <div class="tourism-card">
+
+                <h3>
+                    🚌 Local Transport
+                </h3>
+
+                <p>
+                    Learn about common transportation
+                    options at the destination.
+                </p>
+
+            </div>
+
+
+            <div class="tourism-card">
+
+                <h3>
+                    🎒 Packing Checklist
+                </h3>
+
+                <p>
+                    Generate a destination-specific
+                    packing checklist.
+                </p>
+
+            </div>
+
+
+            <div class="tourism-card">
+
+                <h3>
+                    💰 Budget Tips
+                </h3>
+
+                <p>
+                    Get practical suggestions for
+                    managing your travel budget.
+                </p>
+
+            </div>
+
+
+            <div class="tourism-card">
+
+                <h3>
+                    ⚠️ Travel Tips
+                </h3>
+
+                <p>
+                    Receive general travel and
+                    journey-preparation tips.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        <p>
+            © 2026 AI Smart Train Booking and Travel Assistant
+        </p>
+
+        <p>
+            This website uses demo train, booking,
+            PNR and tracking information.
+        </p>
+
+    </footer>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

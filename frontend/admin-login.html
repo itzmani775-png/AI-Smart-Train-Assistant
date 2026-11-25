@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administrator Login | AI Smart Train Assistant</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #06356b, #0879c9);
+        }
+
+        .admin-login-card {
+            width: 100%;
+            max-width: 430px;
+            padding: 35px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+        }
+
+        .admin-icon {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: #e8f2ff;
+            font-size: 32px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0756a8;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #26364a;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #0879c9;
+            box-shadow: 0 0 0 3px rgba(8, 121, 201, 0.12);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #0756a8;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #043e7b;
+        }
+
+        button:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        #adminLoginMessage {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 24px;
+            text-align: center;
+            color: #0756a8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .admin-login-card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="admin-login-card">
+
+        <div class="admin-icon" aria-hidden="true">🛡️</div>
+
+        <h1>Administrator Login</h1>
+
+        <p class="subtitle">
+            AI Smart Train Booking and Travel Assistant Website
+        </p>
+
+        <form id="adminLoginForm">
+
+            <label for="adminEmail">Administrator Email</label>
+
+            <input
+                type="email"
+                id="adminEmail"
+                name="email"
+                placeholder="Enter administrator email"
+                autocomplete="username"
+                required
+            >
+
+            <label for="adminPassword">Password</label>
+
+            <input
+                type="password"
+                id="adminPassword"
+                name="password"
+                placeholder="Enter administrator password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit" id="adminLoginButton">
+                Login to Dashboard
+            </button>
+
+            <p
+                id="adminLoginMessage"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </form>
+
+        <a href="login.html" class="back-link">
+            ← Return to User Login
+        </a>
+
+    </main>
+
+    <script>
+        const ADMIN_API_BASE = "http://127.0.0.1:5000";
+
+        const adminLoginForm =
+            document.getElementById("adminLoginForm");
+
+        const adminLoginMessage =
+            document.getElementById("adminLoginMessage");
+
+        const adminLoginButton =
+            document.getElementById("adminLoginButton");
+
+
+        adminLoginForm.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            adminLoginButton.disabled = true;
+            adminLoginButton.textContent = "Signing in...";
+
+            adminLoginMessage.textContent = "";
+            adminLoginMessage.style.color = "#64748b";
+
+            const email =
+                document.getElementById("adminEmail").value.trim();
+
+            const password =
+                document.getElementById("adminPassword").value;
+
+
+            try {
+
+                const response = await fetch(
+                    `${ADMIN_API_BASE}/api/admin/login`,
+                    {
+                        method: "POST",
+
+                        credentials: "include",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            email: email,
+                            password: password
+                        })
+                    }
+                );
+
+
+                const data = await response.json();
+
+
+                if (!response.ok || !data.success) {
+
+                    throw new Error(
+                        data.error || "Administrator login failed."
+                    );
+
+                }
+
+
+                adminLoginMessage.textContent =
+                    "Login successful. Opening dashboard...";
+
+                adminLoginMessage.style.color = "#15803d";
+
+                window.location.href = "admin.html";
+
+
+            } catch (error) {
+
+                console.error("Admin Login Error:", error);
+
+                adminLoginMessage.textContent =
+                    error.message ||
+                    "Unable to connect to the server.";
+
+                adminLoginMessage.style.color = "#dc2626";
+
+            } finally {
+
+                adminLoginButton.disabled = false;
+                adminLoginButton.textContent = "Login to Dashboard";
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>
