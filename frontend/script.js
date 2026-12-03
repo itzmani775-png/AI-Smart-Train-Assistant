@@ -37,7 +37,7 @@ checkLogin();
 
 async function loadTrains() {
     try {
-        const response = await fetch("../data/trains.json");
+        const response = await fetch(`${API_BASE}/api/trains`);
 
         if (!response.ok) {
             throw new Error("Unable to load trains.json");
