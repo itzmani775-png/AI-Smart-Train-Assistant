@@ -333,7 +333,9 @@ app.get(
 
     }
 );
-
+app.get("/api/trains", (req, res) => {
+    res.json(trains);
+});
 
 
 app.post(
