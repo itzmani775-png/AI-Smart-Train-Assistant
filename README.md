@@ -33,7 +33,29 @@ This project was developed as an MCA academic project using web technologies, Pr
 
 📸 Project Screenshots
 
-Screenshots of the home page, login page, train search and dashboard are included in this repository.
+![Project Screenshot 1](Screenshot%20(102).png)
+
+![Project Screenshot 2](Screenshot%20(103).png)
+
+![Project Screenshot 3](Screenshot%20(104).png)
+
+![Project Screenshot 4](Screenshot%20(105).png)
+
+![Project Screenshot 5](Screenshot%20(106).png)
+
+![Project Screenshot 6](Screenshot%20(107).png)
+
+![Project Screenshot 7](Screenshot%20(108).png)
+
+![Project Screenshot 8](Screenshot%20(109).png)
+
+![Project Screenshot 9](Screenshot%20(110).png)
+
+![Project Screenshot 10](Screenshot%20(111).png)
+
+![Project Screenshot 11](Screenshot%20(112).png)
+
+![Project Screenshot 12](Screenshot%20(113).png)
 
 🚀 How to Use
 
