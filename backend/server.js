@@ -50,6 +50,10 @@ const databasePath = path.join(
     "../database/users.db"
 );
 
+fs.mkdirSync(path.dirname(databasePath), {
+    recursive: true
+});
+
 const db = new Database(databasePath);
 
 db.pragma("journal_mode = WAL");
