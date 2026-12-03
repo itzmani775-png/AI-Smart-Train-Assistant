@@ -8,7 +8,7 @@ Your Intelligent Railway Travel Companion
 
 AI Smart Train Assistant is a web-based railway travel platform designed to help users search for trains and access railway travel information through a simple interface.
 
-This project was developed as an MCA academic project using web technologies and AI integration.
+This project was developed as an MCA academic project using web technologies, Prompt Engineering and AI integration.
 
 ✨ Features
 
@@ -53,7 +53,7 @@ https://ai-smart-train-assistant-1.onrender.com
 🎓 Project Information
 
 Project Name: AI Smart Train Assistant
-Project Type: MCA Final Semester Project
+Project Type: MCA Mini Project
 Platform: Web Application
 Deployment: Render
 
